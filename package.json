@@ -1,0 +1,13 @@
+{
+  "name": "stackryze-parking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Default parking page for domains registered at Stackryze Domains that use Stackryze nameservers without a DNS zone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
