@@ -25,6 +25,9 @@ function renderPage(domain) {
     const name = domain ? esc(domain) : 'This domain';
     const title = domain ? `${esc(domain)} · Registered at Stackryze Domains` : 'Registered at Stackryze Domains';
     const nsRows = NAMESERVERS.map((ns) => `<span class="ns">${ns}</span>`).join('');
+    const domainRow = domain ? `<div class="row"><dt>Domain</dt><dd>${name}</dd></div>` : '';
+    const digTarget = domain ? name : 'example.indevs.in';
+    const stepDomain = domain ? `<code>${name}</code>` : 'your domain';
 
     return `<!doctype html>
 <html lang="en">
@@ -184,33 +187,7 @@ body::after {
   .hero-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; padding-block: 6rem; }
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  background: rgb(9 9 11 / 0.5);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--iris);
-}
-.pulse { position: relative; width: 7px; height: 7px; border-radius: 999px; background: var(--iris); }
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--iris);
-  animation: pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-@keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.4); opacity: 0; } }
-
 h1 {
-  margin-top: 1.75rem;
   font-size: clamp(2.1rem, 5.6vw, 4.5rem);
   font-weight: 600;
   line-height: 1.02;
@@ -438,7 +415,7 @@ footer { position: relative; z-index: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .pulse::after, .cursor { animation: none; }
+  .reveal, .cursor { animation: none; }
   .btn, .btn .arrow, .step-link, .step-link::before, .step-link .arrow { transition: none; }
 }
 </style>
@@ -460,25 +437,24 @@ footer { position: relative; z-index: 2; }
     <div class="hero-bg" aria-hidden="true"><canvas id="dither"></canvas></div>
     <div class="container hero-inner">
       <div class="hero-copy" style="--len:${domain ? domain.length : 11}">
-        <span class="eyebrow reveal" style="--d:0ms"><span class="pulse"></span>Registered at Stackryze Domains</span>
-        <h1 id="hero-title" class="reveal" style="--d:80ms"><span class="domain">${name}</span>is taken, but not set up yet.</h1>
-        <p class="lede reveal" style="--d:160ms">This name is registered through Stackryze Domains and points at our nameservers, but its owner hasn't added any DNS records yet. Nothing is broken &mdash; it's just waiting to go live.</p>
-        <div class="actions reveal" style="--d:240ms">
+        <h1 id="hero-title" class="reveal" style="--d:0ms"><span class="domain">${name}</span>is taken, but not set up yet.</h1>
+        <p class="lede reveal" style="--d:90ms">This name is registered through Stackryze Domains and points at our nameservers, but its owner hasn't added any DNS records yet. Nothing is broken &mdash; it's just waiting to go live.</p>
+        <div class="actions reveal" style="--d:180ms">
           <a class="btn btn-solid" href="${DNS_URL}">Set up DNS${ARROW}</a>
           <a class="btn btn-ghost" href="${DOMAINS_URL}">Get your own domain${ARROW}</a>
         </div>
       </div>
 
-      <aside class="panel reveal" style="--d:320ms" aria-label="Domain status">
+      <aside class="panel reveal" style="--d:260ms" aria-label="Domain status">
         <div class="panel-head"><span class="dots"><i></i><i></i><i></i></span><span>whois · dns</span></div>
         <dl class="panel-body">
-          <div class="row"><dt>Domain</dt><dd>${name}</dd></div>
+          ${domainRow}
           <div class="row"><dt>Registrar</dt><dd>Stackryze Domains</dd></div>
           <div class="row"><dt>Registration</dt><dd><span class="tag tag-ok">Active</span></dd></div>
           <div class="row"><dt>Nameservers</dt><dd>${nsRows}</dd></div>
           <div class="row"><dt>DNS zone</dt><dd><span class="tag tag-warn">Not configured</span></dd></div>
         </dl>
-        <div class="panel-foot"><span class="prompt">$</span> dig +short ${name} <span class="cursor"></span></div>
+        <div class="panel-foot"><span class="prompt">$</span> dig +short ${digTarget} <span class="cursor"></span></div>
       </aside>
     </div>
   </section>
@@ -491,7 +467,7 @@ footer { position: relative; z-index: 2; }
         <article class="step">
           <span class="step-num">01</span>
           <h3>Use Stackryze DNS</h3>
-          <p>Add <code>${name}</code> to Stackryze DNS and create records from a clean dashboard. Free, fast, and already wired to these nameservers.</p>
+          <p>Add ${stepDomain} to Stackryze DNS and create records from a clean dashboard. Free, fast, and already wired to these nameservers.</p>
           <a class="step-link" href="${DNS_URL}"><span>Open Stackryze DNS</span>${ARROW}</a>
         </article>
         <article class="step">
